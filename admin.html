@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Olaphas Technology | Admin</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f4f6f9;
+}
+
+/* ===== Header ===== */
+.admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    background-color: #111827;
+    color: white;
+    flex-wrap: wrap;
+}
+
+.admin-header h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 500;
+}
+
+.logout-btn {
+    background-color: #ef4444;
+    border: none;
+    padding: 8px 16px;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.3s ease;
+    margin-top: 10px;
+}
+
+.logout-btn:hover {
+    background-color: #dc2626;
+}
+
+/* ===== Container ===== */
+.admin-container {
+    padding: 20px;
+}
+
+/* ===== Table for desktop ===== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+th, td {
+    padding: 12px 15px;
+    text-align: left;
+}
+
+th {
+    background-color: #f3f4f6;
+}
+
+tr:nth-child(even) {
+    background-color: #f9fafb;
+}
+
+button.delete-btn {
+    background-color: #3b82f6;
+    border: none;
+    padding: 6px 12px;
+    color: white;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+button.delete-btn:hover {
+    background-color: #2563eb;
+}
+
+/* ===== Mobile Card Layout ===== */
+@media (max-width: 600px) {
+
+    table, thead, tbody, th, td, tr {
+        display: block;
+        width: 100%;
+    }
+
+    thead {
+        display: none;
+    }
+
+    tr {
+        background: #ffffff;
+        border-radius: 12px;
+        padding: 18px;
+        margin-bottom: 18px;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+    }
+
+    td {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 10px 0;
+        border-bottom: 1px solid #f1f1f1;
+        font-size: 14px;
+    }
+
+    td:last-child {
+        border-bottom: none;
+    }
+
+    td::before {
+        content: attr(data-label);
+        font-size: 12px;
+        font-weight: 600;
+        color: #6b7280;
+        margin-bottom: 4px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    button.delete-btn {
+        margin-top: 8px;
+        width: 100%;
+        padding: 10px;
+        border-radius: 8px;
+        font-size: 14px;
+    }
+
+    .admin-container {
+        padding: 15px;
+    }
+
+    .admin-header {
+        padding: 12px 15px;
+    }
+
+    .admin-header h2 {
+        font-size: 16px;
+    }
+
+    .logout-btn {
+        font-size: 12px;
+        padding: 6px 12px;
+    }
+}
+
+button.delete-btn {
+    background: linear-gradient(135deg, #3b82f6, #2563eb);
+    border: none;
+    padding: 8px 14px;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+button.delete-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(37,99,235,0.3);
+}
+
+</style>
+</head>
+<body>
+
+<div class="admin-header">
+    <h2>Olaphas Technology Admin</h2>
+    <button id="logoutBtn" class="logout-btn">Logout</button>
+</div>
+
+<div class="admin-container">
+    <table id="dataTable">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Project</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Data loads here -->
+        </tbody>
+    </table>
+</div>
+
+<script src="admin.js"></script>
+</body>
+</html>
